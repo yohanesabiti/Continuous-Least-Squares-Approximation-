@@ -1,0 +1,25 @@
+clear all; close all; clc; 
+a= 0; b=1; 
+m=2; 
+syms x 
+f=sqrt(x); 
+for i=1:m+1 
+for j=1:m+1 
+H(i,j)=double(vpa(int(x^(i+j-2),x,a,b),5)); 
+end 
+end 
+for i=1:m+1 
+B(i)=double(vpa(int((x^(i-1))*f,x,a,b),5)); 
+end 
+H 
+B=B' 
+c=double(vpa((H\B),5))' 
+figure 
+c=seqreverse(c); 
+x=a:0.1:b; 
+y=vpa(subs(f,x),5); 
+p=vpa(polyval(c,x),5); 
+plot(x,y,x,p,'r:') 
+xlabel('x'); 
+ylabel('y'); 
+legend('f(x)','p(x)','Location', 'Northwest')
