@@ -23,3 +23,26 @@ plot(x,y,x,p,'r:')
 xlabel('x'); 
 ylabel('y'); 
 legend('f(x)','p(x)','Location', 'Northwest')
+
+
+clc; clear ; close all; 
+syms x;
+f=x^2;
+n=3;
+c=-pi;
+d=pi;
+T=d-c;
+L=T/2;
+a0=double((1/L)*int(f,x,c,d));
+a=zeros(1,n);
+b=zeros(1,n);
+for k=1:n
+    a(k)=double((1/L)*int(f*cos(pi*k*x/L),x,c,d));
+    b(k)=double((1/L)*int(f*sin(pi*k*x/L),x,c,d));
+end
+h=0.01;
+xp=c:h:d;
+y=double(subs(f,x,xp));
+Tn=(a0/2)*ones(size(xp));
+for k=1:n
+    Tn=Tn+ak()
